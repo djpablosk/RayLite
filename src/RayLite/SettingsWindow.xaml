@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="RayLite Settings"
         Icon="app.ico"
-        Width="540" Height="700"
+        Width="540" Height="820"
         ResizeMode="CanMinimize"
         WindowStartupLocation="CenterScreen"
         Background="#FF1C1D22"
@@ -73,6 +73,7 @@
             <TextBlock Text="General" Style="{StaticResource Heading}" />
             <CheckBox Content="Run RayLite when Windows starts" IsChecked="{Binding RunOnStartup}" />
             <CheckBox Content="Disable hotkey in fullscreen apps / games" IsChecked="{Binding IgnoreFullscreen}" />
+            <CheckBox Content="Always open a new copy of an app (don't switch to the running one)" IsChecked="{Binding AlwaysLaunchNewInstance}" />
 
             <TextBlock Text="Search folders" Style="{StaticResource Heading}" />
             <CheckBox Content="Index Documents, Desktop and Downloads" IsChecked="{Binding IndexDefaultFolders}" Margin="0,0,0,8" />
@@ -98,6 +99,13 @@
             <TextBox Text="{Binding MaxIndexedFiles}" Width="120" HorizontalAlignment="Left" />
             <TextBlock Style="{StaticResource Hint}"
                        Text="Maximum number of files and folders kept in memory (1,000 – 200,000). Lower values use less RAM." />
+
+            <TextBlock Text="About &amp; updates" Style="{StaticResource Heading}" />
+            <TextBlock Text="{Binding CurrentVersionText}" Style="{StaticResource Hint}" Margin="0,0,0,8" />
+            <StackPanel Orientation="Horizontal">
+                <Button Content="Check for updates" Command="{Binding CheckUpdatesCommand}" IsEnabled="{Binding CanCheckUpdates}" />
+            </StackPanel>
+            <TextBlock Text="{Binding UpdateStatusText}" Style="{StaticResource Hint}" />
         </StackPanel>
     </DockPanel>
 </Window>

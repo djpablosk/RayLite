@@ -54,6 +54,9 @@ internal static class SystemCommandService
     private const int SIID_RECYCLER = 31;
     private const int SIID_LOCK = 47;
 
+    /// <summary>Invoked by the "Settings" command. Set by App so this service does not depend on WPF windows.</summary>
+    public static Action? SettingsRequested { get; set; }
+
     public static SystemCommandDef[] All { get; } =
     {
         new("lock", "Lock", "Lock this computer",
@@ -78,6 +81,10 @@ internal static class SystemCommandService
             new[] { "empty recycle bin", "trash", "bin", "kos", "kôš", "vysypat kos", "vysypať kôš" },
             SIID_RECYCLER, "\uE74D", Color.FromRgb(160, 220, 160),
             null), // set a confirmation text here if you want a prompt before emptying
+
+        new("settings", "Settings", "Open RayLite settings",
+            new[] { "settings", "nastavenia", "preferences", "config" },
+            null, "\uE713", Color.FromRgb(200, 200, 210), null),
     };
 
     public static SystemCommandDef? Find(string id)
@@ -115,6 +122,10 @@ internal static class SystemCommandService
 
                 case "shutdown":
                     return RunShutdown("/s /t 0");
+
+                case "settings":
+                    SettingsRequested?.Invoke();
+                    return true;
 
                 case "recyclebin":
                     return NativeMethods.SHEmptyRecycleBin(

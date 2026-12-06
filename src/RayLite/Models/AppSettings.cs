@@ -10,6 +10,12 @@ public sealed class AppSettings
     /// <summary>Ignore the global hotkey while a fullscreen app/game/video is in the foreground.</summary>
     public bool IgnoreFullscreen { get; set; } = true;
 
+    /// <summary>
+    /// When false (default), launching an app that is already running switches to its window instead of starting
+    /// a second copy. Set to true to always start a new instance.
+    /// </summary>
+    public bool AlwaysLaunchNewInstance { get; set; }
+
     /// <summary>Index Documents, Desktop and Downloads automatically.</summary>
     public bool IndexDefaultFolders { get; set; } = true;
 
@@ -28,6 +34,7 @@ public sealed class AppSettings
         Hotkey = Hotkey,
         RunOnStartup = RunOnStartup,
         IgnoreFullscreen = IgnoreFullscreen,
+        AlwaysLaunchNewInstance = AlwaysLaunchNewInstance,
         IndexDefaultFolders = IndexDefaultFolders,
         IncludedFolders = new List<string>(IncludedFolders),
         ExcludedFolders = new List<string>(ExcludedFolders),

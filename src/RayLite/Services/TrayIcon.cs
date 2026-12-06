@@ -20,7 +20,7 @@ internal sealed class TrayIcon : IDisposable
     private const uint MF_STRING = 0x0000, MF_SEPARATOR = 0x0800;
     private const uint TPM_RIGHTBUTTON = 0x0002, TPM_BOTTOMALIGN = 0x0020, TPM_NONOTIFY = 0x0080, TPM_RETURNCMD = 0x0100;
 
-    private const uint CmdOpen = 1, CmdSettings = 2, CmdRebuild = 3, CmdExit = 4;
+    private const uint CmdOpen = 1, CmdSettings = 2, CmdRebuild = 3, CmdExit = 4, CmdUpdate = 5;
 
     private readonly HotKeyManager _host;
     private readonly HwndSourceHook _hook;
@@ -32,6 +32,7 @@ internal sealed class TrayIcon : IDisposable
     public event Action? SettingsRequested;
     public event Action? RebuildRequested;
     public event Action? ExitRequested;
+    public event Action? UpdateRequested;
 
     public TrayIcon(HotKeyManager host)
     {
@@ -153,6 +154,7 @@ internal sealed class TrayIcon : IDisposable
             NativeMethods.AppendMenuW(menu, MF_STRING, new UIntPtr(CmdOpen), "Open RayLite");
             NativeMethods.AppendMenuW(menu, MF_STRING, new UIntPtr(CmdSettings), "Settings…");
             NativeMethods.AppendMenuW(menu, MF_STRING, new UIntPtr(CmdRebuild), "Rebuild index");
+            NativeMethods.AppendMenuW(menu, MF_STRING, new UIntPtr(CmdUpdate), "Check for updates");
             NativeMethods.AppendMenuW(menu, MF_SEPARATOR, UIntPtr.Zero, null);
             NativeMethods.AppendMenuW(menu, MF_STRING, new UIntPtr(CmdExit), "Exit");
 
@@ -167,6 +169,7 @@ internal sealed class TrayIcon : IDisposable
                 case CmdOpen: OpenRequested?.Invoke(); break;
                 case CmdSettings: SettingsRequested?.Invoke(); break;
                 case CmdRebuild: RebuildRequested?.Invoke(); break;
+                case CmdUpdate: UpdateRequested?.Invoke(); break;
                 case CmdExit: ExitRequested?.Invoke(); break;
             }
         }

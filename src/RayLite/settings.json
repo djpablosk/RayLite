@@ -2,6 +2,7 @@
   "hotkey": "Ctrl+Space",
   "runOnStartup": false,
   "ignoreFullscreen": true,
+  "alwaysLaunchNewInstance": false,
   "indexDefaultFolders": true,
   "includedFolders": [],
   "excludedFolders": [

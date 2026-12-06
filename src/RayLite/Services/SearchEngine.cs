@@ -16,6 +16,9 @@ public sealed class SearchEngine
 
     public int Count => _entries.Length;
 
+    /// <summary>Optional launch history. Adds a bounded bonus within each tier; system commands are never boosted.</summary>
+    public FrecencyStore? Frecency { get; set; }
+
     /// <summary>Atomically swaps the index; searches in flight keep using the old array.</summary>
     public void SetIndex(IndexEntry[] entries) => _entries = entries;
 
@@ -60,6 +63,8 @@ public sealed class SearchEngine
 
             int score = FuzzyMatcher.Score(q, compact, entry.Name, isApp);
             if (score <= 0) continue;
+
+            if (Frecency != null) score += Frecency.BoostFor(entry.Path);
 
             Offer(top, maxResults, new Candidate(isApp ? TierApp : TierLoose, score, entry.Name.Length, entry.Path.Length, entry));
         }

@@ -3,7 +3,7 @@
 ;         2) ISCC.exe setup.iss              ->  installer\RayLite-Setup.exe
 
 #define AppName      "RayLite"
-#define AppVersion   "1.0.0"
+#define AppVersion   "1.2.1"
 #define AppPublisher "RayLite Contributors"
 #define AppURL       "https://github.com/your-username/RayLite"
 #define AppExe       "RayLite.exe"

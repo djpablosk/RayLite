@@ -10,10 +10,10 @@ public partial class SettingsWindow : Window
 {
     private readonly SettingsViewModel _viewModel;
 
-    public SettingsWindow(AppSettings settings, Func<AppSettings, string?> apply)
+    public SettingsWindow(AppSettings settings, Func<AppSettings, string?> apply, Func<Task<string>> checkUpdates)
     {
         InitializeComponent();
-        _viewModel = new SettingsViewModel(settings, apply, PickFolder, Close);
+        _viewModel = new SettingsViewModel(settings, apply, PickFolder, checkUpdates, Close);
         DataContext = _viewModel;
     }
 

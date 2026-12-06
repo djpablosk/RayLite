@@ -54,6 +54,12 @@ Type a keyword to run a built-in action; commands rank first on an exact or pref
 | Restart | `restart`, `reboot`, `restartovat` | Asks for confirmation |
 | Shutdown | `shutdown`, `vypnut`, `power off` | Asks for confirmation |
 | Empty Recycle Bin | `empty recycle bin`, `trash`, `bin`, `kos`, `vysypat kos` | Runs immediately, no prompt |
+| Settings | `settings`, `nastavenia`, `preferences`, `config` | Opens RayLite's settings window |
+
+### Running apps, usage learning and updates
+- **Focus instead of duplicate:** launching an app that is already running brings its window to the front (restoring it if minimized). Turn on *Always open a new copy of an app* in Settings to disable this. UWP/Store apps are handled by Windows, which usually switches to the running instance anyway.
+- **Frecency ranking:** launch counts and recency are stored locally in `%APPDATA%\RayLite\frecency.json` (nothing leaves your PC). Frequently and recently used items rise to the top, even after one letter. Delete the file to reset.
+- **Check for updates:** from *Settings* or the tray menu. It queries the GitHub Releases API once, on request, and asks before opening the release page.
 
 **Tray icon (right-click):** Open · Settings · Rebuild index · Exit.
 

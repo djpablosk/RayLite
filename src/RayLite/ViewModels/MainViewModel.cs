@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using System.Windows.Input;
+using RayLite.Models;
 using RayLite.Services;
 
 namespace RayLite.ViewModels;
@@ -9,12 +10,14 @@ public sealed class MainViewModel : ViewModelBase
     private const int MaxResults = 8;
 
     private readonly SearchEngine _engine;
+    private readonly FrecencyStore _frecency;
     private string _query = string.Empty;
     private int _selectedIndex = -1;
 
-    public MainViewModel(SearchEngine engine)
+    public MainViewModel(SearchEngine engine, FrecencyStore frecency)
     {
         _engine = engine;
+        _frecency = frecency;
         MoveDownCommand = new RelayCommand(() => MoveSelection(1));
         MoveUpCommand = new RelayCommand(() => MoveSelection(-1));
         ExecuteCommand = new RelayCommand(ExecuteSelected);
@@ -22,6 +25,9 @@ public sealed class MainViewModel : ViewModelBase
     }
 
     public event Action? HideRequested;
+
+    /// <summary>Mirrors AppSettings.AlwaysLaunchNewInstance; when false, running apps are focused instead of duplicated.</summary>
+    public bool AlwaysLaunchNewInstance { get; set; }
 
     public ObservableCollection<ResultItem> Results { get; } = new();
 
@@ -57,7 +63,8 @@ public sealed class MainViewModel : ViewModelBase
     public void Open(ResultItem item)
     {
         HideRequested?.Invoke();
-        ProcessLauncher.Open(item.Entry);
+        bool opened = ProcessLauncher.Open(item.Entry, AlwaysLaunchNewInstance);
+        if (opened && item.Entry.Kind != EntryKind.SystemCommand) _frecency.Record(item.Entry.Path);
     }
 
     private void RunSearch()
