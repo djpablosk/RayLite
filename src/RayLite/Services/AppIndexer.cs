@@ -1,5 +1,5 @@
-using System.IO;
 using System.Diagnostics;
+using System.IO;
 using System.Text;
 using RayLite.Models;
 
@@ -8,10 +8,14 @@ namespace RayLite.Services;
 /// <summary>Indexes installed applications: Start Menu shortcuts, packaged (UWP) apps, common .exe folders, core Windows tools.</summary>
 public static class AppIndexer
 {
+    /// <summary>
+    /// Helper executables (uninstallers, updaters, crash reporters, callback relays, installers) that are not user-facing.
+    /// Only applied to the Program Files scan: a helper that has a Start Menu shortcut is already indexed through that shortcut.
+    /// </summary>
     private static readonly string[] NoiseTokens =
     {
-        "unins", "uninstall", "crash", "updat", "helper", "setup", "install",
-        "repair", "report", "elevat", "broker", "migrat", "cleanup"
+        "unins", "uninstall", "crash", "crashpad", "updat", "helper", "setup", "install",
+        "repair", "report", "elevat", "broker", "migrat", "cleanup", "callback", "relay"
     };
 
     private static readonly string[] SkippedDirectories = { "Common Files", "WindowsApps", "dotnet", "Reference Assemblies", "Windows NT" };

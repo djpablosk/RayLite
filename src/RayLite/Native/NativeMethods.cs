@@ -128,6 +128,17 @@ internal static class NativeMethods
     [DllImport("shell32.dll")]
     public static extern int SHGetStockIconInfo(int siid, uint uFlags, ref SHSTOCKICONINFO psii);
 
+    // ---- Packaged (UWP / MSIX) app icons ----
+    [DllImport("shell32.dll", CharSet = CharSet.Unicode, PreserveSig = false)]
+    public static extern void SHCreateItemFromParsingName(
+        [MarshalAs(UnmanagedType.LPWStr)] string pszPath,
+        IntPtr pbc,
+        ref Guid riid,
+        [MarshalAs(UnmanagedType.Interface)] out IShellItemImageFactory ppv);
+
+    [DllImport("gdi32.dll")]
+    public static extern bool DeleteObject(IntPtr hObject);
+
     // ---- Fullscreen detection ----
     public const int GWL_STYLE = -16;
     public const uint WS_CAPTION = 0x00C00000;
@@ -200,4 +211,23 @@ internal static class NativeMethods
 
     [DllImport("user32.dll", CharSet = CharSet.Unicode)]
     public static extern uint RegisterWindowMessageW(string lpString);
+}
+
+/// <summary>Win32 SIZE, passed by value to IShellItemImageFactory.GetImage.</summary>
+[StructLayout(LayoutKind.Sequential)]
+internal struct NativeSize
+{
+    public int cx;
+    public int cy;
+}
+
+/// <summary>IShellItemImageFactory (shobjidl_core.h). Only GetImage is needed, so the vtable is declared up to it.</summary>
+[ComImport]
+[Guid("bcc18b79-ba16-442f-80c4-8a59c30c463b")]
+[InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+internal interface IShellItemImageFactory
+{
+    /// <summary>SIIGBF_ICONONLY = 0x4; the default (0) resizes to fit. Returns an HRESULT and an HBITMAP the caller must DeleteObject.</summary>
+    [PreserveSig]
+    int GetImage([In, MarshalAs(UnmanagedType.Struct)] NativeSize size, [In] uint flags, [Out] out IntPtr phbm);
 }
